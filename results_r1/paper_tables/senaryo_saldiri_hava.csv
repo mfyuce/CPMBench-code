@@ -1,0 +1,9 @@
+attack_type,ClearNoon,ClearSunset,CloudyNoon,CloudySunset,WetNoon,All
+benign_only,17,9,18,13,15,72
+coordinated_fdi,14,20,14,10,14,72
+ghost_vehicle,9,18,17,13,15,72
+object_pos_falsification,15,20,14,10,13,72
+position_falsification,11,13,14,13,21,72
+replay,15,15,19,12,11,72
+sybil,13,19,17,12,11,72
+All,94,114,113,83,100,504

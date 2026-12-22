@@ -1,0 +1,9 @@
+attack_type,0.0,0.125,0.25,0.5,All
+benign_only,72,0,0,0,72
+coordinated_fdi,0,24,24,24,72
+ghost_vehicle,0,24,24,24,72
+object_pos_falsification,0,24,24,24,72
+position_falsification,0,24,24,24,72
+replay,0,24,24,24,72
+sybil,0,24,24,24,72
+All,72,144,144,144,504

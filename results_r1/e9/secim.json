@@ -1,0 +1,470 @@
+{
+ "K_esit": 24,
+ "secim": {
+  "lgbm_s42": {
+   "family": "lgbm",
+   "seed": 42,
+   "trial": 21,
+   "val_F1": 0.921276734057076,
+   "threshold": 0.27823522000042805,
+   "config": {
+    "num_leaves": 15,
+    "learning_rate": 0.1002514717579789,
+    "min_child_samples": 10,
+    "feature_fraction": 0.9489897511682547,
+    "bagging_fraction": 0.7331862308994934,
+    "lambda_l2": 10.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.914544499868732
+  },
+  "lgbm_s43": {
+   "family": "lgbm",
+   "seed": 43,
+   "trial": 11,
+   "val_F1": 0.8861293345829429,
+   "threshold": 0.4487577526388726,
+   "config": {
+    "num_leaves": 15,
+    "learning_rate": 0.0391928887709296,
+    "min_child_samples": 10,
+    "feature_fraction": 0.6796918039496278,
+    "bagging_fraction": 0.7495519269163093,
+    "lambda_l2": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.8798011599005799
+  },
+  "lgbm_s44": {
+   "family": "lgbm",
+   "seed": 44,
+   "trial": 20,
+   "val_F1": 0.9104977125487427,
+   "threshold": 0.3819842786441301,
+   "config": {
+    "num_leaves": 127,
+    "learning_rate": 0.01841441273909117,
+    "min_child_samples": 100,
+    "feature_fraction": 0.5158067302312515,
+    "bagging_fraction": 0.9516912476394808,
+    "lambda_l2": 0.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9062605545150296
+  },
+  "lgbm_s45": {
+   "family": "lgbm",
+   "seed": 45,
+   "trial": 21,
+   "val_F1": 0.9298372079053283,
+   "threshold": 0.3865984166817003,
+   "config": {
+    "num_leaves": 15,
+    "learning_rate": 0.1002514717579789,
+    "min_child_samples": 10,
+    "feature_fraction": 0.9489897511682547,
+    "bagging_fraction": 0.7331862308994934,
+    "lambda_l2": 10.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9258520613186486
+  },
+  "lgbm_s46": {
+   "family": "lgbm",
+   "seed": 46,
+   "trial": 20,
+   "val_F1": 0.9304385868970797,
+   "threshold": 0.3773446325782684,
+   "config": {
+    "num_leaves": 127,
+    "learning_rate": 0.01841441273909117,
+    "min_child_samples": 100,
+    "feature_fraction": 0.5158067302312515,
+    "bagging_fraction": 0.9516912476394808,
+    "lambda_l2": 0.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9273955604577416
+  },
+  "lgbm_nbr_s42": {
+   "family": "lgbm_nbr",
+   "seed": 42,
+   "trial": 8,
+   "val_F1": 0.9281390856406955,
+   "threshold": 0.22493706022480062,
+   "config": {
+    "num_leaves": 15,
+    "learning_rate": 0.17902354907467213,
+    "min_child_samples": 50,
+    "feature_fraction": 0.9499021174770286,
+    "bagging_fraction": 0.9890492326097073,
+    "lambda_l2": 10.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9216329745339984
+  },
+  "lgbm_nbr_s43": {
+   "family": "lgbm_nbr",
+   "seed": 43,
+   "trial": 11,
+   "val_F1": 0.9036684964520016,
+   "threshold": 0.4227642416167676,
+   "config": {
+    "num_leaves": 15,
+    "learning_rate": 0.0391928887709296,
+    "min_child_samples": 10,
+    "feature_fraction": 0.6796918039496278,
+    "bagging_fraction": 0.7495519269163093,
+    "lambda_l2": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.8992874896437448
+  },
+  "lgbm_nbr_s44": {
+   "family": "lgbm_nbr",
+   "seed": 44,
+   "trial": 21,
+   "val_F1": 0.9259716986961627,
+   "threshold": 0.5,
+   "config": {
+    "num_leaves": 15,
+    "learning_rate": 0.1002514717579789,
+    "min_child_samples": 10,
+    "feature_fraction": 0.9489897511682547,
+    "bagging_fraction": 0.7331862308994934,
+    "lambda_l2": 10.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9257883263225767
+  },
+  "lgbm_nbr_s45": {
+   "family": "lgbm_nbr",
+   "seed": 45,
+   "trial": 21,
+   "val_F1": 0.9497246614079476,
+   "threshold": 0.3573541158509947,
+   "config": {
+    "num_leaves": 15,
+    "learning_rate": 0.1002514717579789,
+    "min_child_samples": 10,
+    "feature_fraction": 0.9489897511682547,
+    "bagging_fraction": 0.7331862308994934,
+    "lambda_l2": 10.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9444857865753833
+  },
+  "lgbm_nbr_s46": {
+   "family": "lgbm_nbr",
+   "seed": 46,
+   "trial": 19,
+   "val_F1": 0.9448758613146669,
+   "threshold": 0.4291242034726595,
+   "config": {
+    "num_leaves": 31,
+    "learning_rate": 0.038258866644177825,
+    "min_child_samples": 50,
+    "feature_fraction": 0.9546507843642718,
+    "bagging_fraction": 0.6362993142467909,
+    "lambda_l2": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9428925961671033
+  },
+  "lp_s42": {
+   "family": "lp",
+   "seed": 42,
+   "trial": 2,
+   "val_F1": 0.9560169680732307,
+   "threshold": 0.5245766484737396,
+   "config": {
+    "hidden": 64,
+    "gat_layers": 2,
+    "heads": 1,
+    "dropout": 0.0,
+    "lr": 0.0029232278399569903,
+    "weight_decay": 0.001,
+    "batch_size": 8,
+    "graph": "proximity_p50",
+    "max_epochs": 200,
+    "patience": 20,
+    "sched": "none"
+   },
+   "default_val_F1": 0.9144260517334865
+  },
+  "lp_s43": {
+   "family": "lp",
+   "seed": 43,
+   "trial": 5,
+   "val_F1": 0.9222020018198362,
+   "threshold": 0.5559809058904648,
+   "config": {
+    "hidden": 128,
+    "gat_layers": 1,
+    "heads": 2,
+    "dropout": 0.0,
+    "lr": 0.0002865247456659545,
+    "weight_decay": 0.001,
+    "batch_size": 8,
+    "graph": "proximity_p50",
+    "max_epochs": 200,
+    "patience": 30,
+    "sched": "plateau"
+   },
+   "default_val_F1": 0.8819056284934356
+  },
+  "lp_s44": {
+   "family": "lp",
+   "seed": 44,
+   "trial": 20,
+   "val_F1": 0.9515183149620805,
+   "threshold": 0.7798208180069922,
+   "config": {
+    "hidden": 128,
+    "gat_layers": 1,
+    "heads": 1,
+    "dropout": 0.1,
+    "lr": 0.0015904712171303354,
+    "weight_decay": 1e-05,
+    "batch_size": 4,
+    "graph": "proximity_only_p100",
+    "max_epochs": 200,
+    "patience": 20,
+    "sched": "plateau"
+   },
+   "default_val_F1": 0.882771512995236
+  },
+  "lp_s45": {
+   "family": "lp",
+   "seed": 45,
+   "trial": 20,
+   "val_F1": 0.9548029265990088,
+   "threshold": 0.6954332304000848,
+   "config": {
+    "hidden": 128,
+    "gat_layers": 1,
+    "heads": 1,
+    "dropout": 0.1,
+    "lr": 0.0015904712171303354,
+    "weight_decay": 1e-05,
+    "batch_size": 4,
+    "graph": "proximity_only_p100",
+    "max_epochs": 200,
+    "patience": 20,
+    "sched": "plateau"
+   },
+   "default_val_F1": 0.909782865234836
+  },
+  "lp_s46": {
+   "family": "lp",
+   "seed": 46,
+   "trial": 11,
+   "val_F1": 0.9604642334182981,
+   "threshold": 0.7287935578823168,
+   "config": {
+    "hidden": 128,
+    "gat_layers": 1,
+    "heads": 2,
+    "dropout": 0.1,
+    "lr": 0.00215434758960727,
+    "weight_decay": 1e-05,
+    "batch_size": 1,
+    "graph": "proximity_only_p100",
+    "max_epochs": 200,
+    "patience": 30,
+    "sched": "none"
+   },
+   "default_val_F1": 0.918921850425728
+  },
+  "xgb_s42": {
+   "family": "xgb",
+   "seed": 42,
+   "trial": 14,
+   "val_F1": 0.9207140981885009,
+   "threshold": 0.29630929976701736,
+   "config": {
+    "max_depth": 6,
+    "learning_rate": 0.014224375234832706,
+    "min_child_weight": 10,
+    "subsample": 0.6703974653284706,
+    "colsample_bytree": 0.6556620046159669,
+    "reg_lambda": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9169729587818325
+  },
+  "xgb_s43": {
+   "family": "xgb",
+   "seed": 43,
+   "trial": 20,
+   "val_F1": 0.8870919635459817,
+   "threshold": 0.4057387745380416,
+   "config": {
+    "max_depth": 4,
+    "learning_rate": 0.021441133598436565,
+    "min_child_weight": 10,
+    "subsample": 0.5722044139786437,
+    "colsample_bytree": 0.8986631238329978,
+    "reg_lambda": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.8831814415907208
+  },
+  "xgb_s44": {
+   "family": "xgb",
+   "seed": 44,
+   "trial": 21,
+   "val_F1": 0.9100313384245596,
+   "threshold": 0.35984174489974974,
+   "config": {
+    "max_depth": 10,
+    "learning_rate": 0.053221349885433394,
+    "min_child_weight": 10,
+    "subsample": 0.5125846650258805,
+    "colsample_bytree": 0.8024985133852626,
+    "reg_lambda": 10.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9091467346249501
+  },
+  "xgb_s45": {
+   "family": "xgb",
+   "seed": 45,
+   "trial": 12,
+   "val_F1": 0.9289962155343305,
+   "threshold": 0.35561237573623655,
+   "config": {
+    "max_depth": 6,
+    "learning_rate": 0.01292465183331217,
+    "min_child_weight": 10,
+    "subsample": 0.5949830915518362,
+    "colsample_bytree": 0.759037592046203,
+    "reg_lambda": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9238901904247011
+  },
+  "xgb_s46": {
+   "family": "xgb",
+   "seed": 46,
+   "trial": 17,
+   "val_F1": 0.9311495132888549,
+   "threshold": 0.3874328902363778,
+   "config": {
+    "max_depth": 10,
+    "learning_rate": 0.03434037224024035,
+    "min_child_weight": 5,
+    "subsample": 0.722999056424497,
+    "colsample_bytree": 0.5192314801064314,
+    "reg_lambda": 10.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9266786157452089
+  },
+  "xgb_nbr_s42": {
+   "family": "xgb_nbr",
+   "seed": 42,
+   "trial": 12,
+   "val_F1": 0.9270623415458623,
+   "threshold": 0.24819973759353148,
+   "config": {
+    "max_depth": 6,
+    "learning_rate": 0.01292465183331217,
+    "min_child_weight": 10,
+    "subsample": 0.5949830915518362,
+    "colsample_bytree": 0.759037592046203,
+    "reg_lambda": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9220568159656763
+  },
+  "xgb_nbr_s43": {
+   "family": "xgb_nbr",
+   "seed": 43,
+   "trial": 2,
+   "val_F1": 0.9051412505020753,
+   "threshold": 0.40881317451596294,
+   "config": {
+    "max_depth": 6,
+    "learning_rate": 0.023344842219239388,
+    "min_child_weight": 1,
+    "subsample": 0.7716010281846448,
+    "colsample_bytree": 0.7158786310071944,
+    "reg_lambda": 0.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.8977245832910707
+  },
+  "xgb_nbr_s44": {
+   "family": "xgb_nbr",
+   "seed": 44,
+   "trial": 12,
+   "val_F1": 0.9268050821196158,
+   "threshold": 0.4915339934825897,
+   "config": {
+    "max_depth": 6,
+    "learning_rate": 0.01292465183331217,
+    "min_child_weight": 10,
+    "subsample": 0.5949830915518362,
+    "colsample_bytree": 0.759037592046203,
+    "reg_lambda": 1.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9240074917866683
+  },
+  "xgb_nbr_s45": {
+   "family": "xgb_nbr",
+   "seed": 45,
+   "trial": 7,
+   "val_F1": 0.9474624200029766,
+   "threshold": 0.3611950099468234,
+   "config": {
+    "max_depth": 4,
+    "learning_rate": 0.057040871636220056,
+    "min_child_weight": 1,
+    "subsample": 0.6827823909670592,
+    "colsample_bytree": 0.8407992833702057,
+    "reg_lambda": 0.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.9413900878106861
+  },
+  "xgb_nbr_s46": {
+   "family": "xgb_nbr",
+   "seed": 46,
+   "trial": 15,
+   "val_F1": 0.9433993218855955,
+   "threshold": 0.39331521093845384,
+   "config": {
+    "max_depth": 10,
+    "learning_rate": 0.017910063335558595,
+    "min_child_weight": 5,
+    "subsample": 0.8252223117763042,
+    "colsample_bytree": 0.8716461237317152,
+    "reg_lambda": 0.0,
+    "max_rounds": 3000,
+    "es": 100
+   },
+   "default_val_F1": 0.940002755959763
+  }
+ }
+}

@@ -1,0 +1,8 @@
+attack_type,scenarios,units,positive
+benign_only,9.2,6697.6,0.0
+coordinated_fdi,9.2,6697.6,1065.2
+ghost_vehicle,10.4,7571.2,2150.0
+object_pos_falsification,12.0,8736.0,2425.2
+position_falsification,10.6,7698.6,2408.0
+replay,13.2,9609.6,2669.0
+sybil,12.4,16612.4,10113.6

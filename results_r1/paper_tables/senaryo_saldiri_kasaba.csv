@@ -1,0 +1,9 @@
+attack_type,Town04,Town05,Town10HD,All
+benign_only,26,22,24,72
+coordinated_fdi,21,22,29,72
+ghost_vehicle,19,28,25,72
+object_pos_falsification,25,29,18,72
+position_falsification,23,24,25,72
+replay,25,20,27,72
+sybil,29,23,20,72
+All,168,168,168,504

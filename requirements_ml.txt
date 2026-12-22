@@ -1,0 +1,16 @@
+# Reproducibility pin (versions observed on the training machine, 2026-05-18).
+# CUDA 12.1, Python 3.10.
+asn1tools==0.169.0
+torch==2.3.1
+torch-geometric==2.5.3
+torch-geometric-temporal==0.56.2
+pandas==2.2.2
+numpy==1.26.4
+scikit-learn==1.5.0
+lightgbm==4.6.0
+xgboost==3.2.0
+pytorch-tabnet==4.1.0
+tqdm==4.66.4
+matplotlib==3.9.0
+seaborn==0.13.2
+scipy==1.13.1
