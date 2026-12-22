@@ -10,6 +10,9 @@ Generator, injector, realism layers, features, detectors and evaluation scripts 
 | `scripts/feature_extractor.py`, `world_frame.py`, `rx_graph.py` | receiver-side matching, features, graphs |
 | `scripts/gnn_models.py`, `e9_tune.py`, `train_eval.py` | detectors, tuning, evaluation |
 | `scripts/asn1_cpm.py`, `third_party/etsi_asn1/` | ETSI TS 103 324 v2.1.1 UPER round trip |
+| `scripts/isinma_probe.py` | control without the history before the attack (Supplement Section S-IV) |
+| `scripts/mk_onset.py`, `onset_ozet.py` | variant with random attack starts and its scoring (Supplement Section S-IV) |
+| `scripts/kasaba_bootstrap.py` | scenario bootstrap for the held-out towns |
 | `scripts/yogunluk_bolme.py` | split balance and F1 by object density |
 | `results_r1/e9*/secim.json` | selected detector configurations |
 | `data/ref5_v3/` | latest version of our earlier data set, for the cross-dataset test |

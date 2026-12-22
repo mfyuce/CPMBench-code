@@ -76,10 +76,12 @@ def signed_accel_from_truth(truth_path: Path) -> dict:
 def inject_scenario(clean_path: Path, out_dir: Path, attack_type: str, ratio: float,
                     seed: int, truth_path: Optional[Path] = None, severity: float = 1.0,
                     duty: Optional[tuple] = None, model: str = "v3", adaptive=(), a2_bound: Optional[float] = None,
-                    a1_pool=None) -> dict:
+                    a1_pool=None, onset: Optional[int] = None) -> dict:
     """duty=(acik_s, kapali_s): E8 aralikli saldiri (isinma sonrasi acik/kapali donem; kapalida mesaj temiz).
     attack_type 'a+b': karisik — saldirganlar sirayla a, b tiplerine atanir.
-    adaptive (R1 deney 3, attack_injector.ADAPTIVE): bos = R1 ile bayt bayt ayni; A2 icin a2_bound (m); a1_pool verilirse A1' (m)."""
+    adaptive (R1 deney 3, attack_injector.ADAPTIVE): bos = R1 ile bayt bayt ayni; A2 icin a2_bound (m); a1_pool verilirse A1' (m).
+    onset (mk_onset): saldirinin ilk tiki, butun saldirganlara ortak; None = WARMUP_TICKS. Verilirse donen satira "onset" eklenir."""
+    start = WARMUP_TICKS if onset is None else int(onset)
     recs = list(iter_public(clean_path))
     for r in recs:                                          # temiz akistaki sinif hatasi (cpm_encoder.CARLA_TYPE_MAP): sahnede yalniz araba var
         for o in r["perceivedObjects"]:
@@ -135,11 +137,11 @@ def inject_scenario(clean_path: Path, out_dir: Path, attack_type: str, ratio: fl
             r = dict(r)
             r["label"] = "benign"
             on = True
-            if duty is not None and ts >= WARMUP_TICKS:
+            if duty is not None and ts >= start:
                 period = int(round((duty[0] + duty[1]) * 10))
-                on = ((ts - WARMUP_TICKS) % period) < int(round(duty[0] * 10))
+                on = ((ts - start) % period) < int(round(duty[0] * 10))
             early = fleet is not None and fleet.is_attacker(st) and fleet.injectors[st].sybil_first_pool is not None
-            if fleet is not None and fleet.is_attacker(st) and (ts >= WARMUP_TICKS or early) and on:
+            if fleet is not None and fleet.is_attacker(st) and (ts >= start or early) and on:
                 for c in fleet.inject(st, cpm_from_dict(r)):
                     d = cpm_to_dict(c)
                     if getattr(c, "removedObjects", None):      # T7: dataclass alani degil, diger saldirilarin kaydi degismez
@@ -161,7 +163,7 @@ def inject_scenario(clean_path: Path, out_dir: Path, attack_type: str, ratio: fl
         "n_stations": len(stations), "n_attackers": len(attackers),
         "attacker_ids": " ".join(map(str, attackers)), "inject_seed": seed,
         "n_records": len(out), "n_attack_records": sum(1 for r in out if r["label"] != "benign"),
-        "attack_model": model,
+        "attack_model": model, **({} if onset is None else {"onset": start if fleet else ""}),
     }
 
 

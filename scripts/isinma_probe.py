@@ -7,6 +7,8 @@ baslangic sicramasini da siler: oradaki dusus kimlik yasindan degil, baslangic a
 
   python scripts/isinma_probe.py --data N/veri/v4_r1 --sonuc N/sonuc/v4 --seeds 42 43 44 45 46 --out N/sonuc/isinma_v4.csv [--lp]
 --lp: kesik LP-GNN'i de egitir (tohum basina bir egitim); tam kol sel/ altindaki hazir tahminden okunur.
+--aileler lgbm_nbr: komsuluk ozetli LightGBM. Ozet yalniz o pencerenin anlik goruntusundendir (nbr_features), gecmis tasimaz; kesik kolda
+pencere >= 6 satirlari kesik LP'nin dugum girdisiyle aynidir.
 """
 import argparse
 import json
@@ -53,10 +55,14 @@ def main(argv=None):
     p.add_argument("--threads", type=int, default=8)
     p.add_argument("--cache-dir", type=Path, default=Path.home() / ".cache" / "cpmbench")
     p.add_argument("--lp", action="store_true")
+    p.add_argument("--aileler", nargs="+", default=["lgbm"], choices=["lgbm", "lgbm_nbr"])
     a = p.parse_args(argv)
     T._setup(a.threads)
     sec = json.loads((a.sonuc / "secim.json").read_text())["secim"]
-    asil, rows = T.gnn_data, []
+    asil, rows, nbr = T.gnn_data, [], None
+    if "lgbm_nbr" in a.aileler:
+        from nbr_features import nbr_table
+        nbr = nbr_table(a.data, a.cache_dir)
     a.out.parent.mkdir(parents=True, exist_ok=True)
 
     def ekle(s, model, kol, test, pred):
@@ -68,12 +74,13 @@ def main(argv=None):
         tam = T.load_split(a.data, s, a.cache_dir)
         tip = scenario_attack_types(pd.concat([d[["scenario_id", "label_str"]] for d in tam]))
         kesik = [kes(d) for d in tam]
-        cfg = sec[f"lgbm_s{s}"]["config"]
-        for kol, sp in (("tam", tam), ("kesik", kesik)):
-            val, test, _ = T.run_tabular("lgbm", cfg, sp, s, a.threads)
-            val = val[val["window"] >= W0]
-            th = esik(val)
-            ekle(s, "lgbm", kol, test, (test["p_attack"] >= th).astype(int))
+        for aile in a.aileler:
+            cfg = sec[f"{aile}_s{s}"]["config"]
+            for kol, sp in (("tam", tam), ("kesik", kesik)):
+                val, test, _ = T.run_tabular(aile, cfg, sp, s, a.threads, nbr)
+                val = val[val["window"] >= W0]
+                th = esik(val)
+                ekle(s, aile, kol, test, (test["p_attack"] >= th).astype(int))
         if a.lp:
             t = pd.read_csv(a.sonuc / "sel" / f"s{s}" / "pred_units_LP-GNN_ayarli.csv.gz")
             ekle(s, "lp", "tam", t, t["y_pred"])
