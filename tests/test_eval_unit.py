@@ -61,6 +61,26 @@ def test_plausibility_detects_position_jump():
     assert p[(5, 1)][0] > 50
 
 
+def test_acc_resid_isaretli_bayrakla():
+    """Frenleyen durust arac (acc = -2, hiz 0,2 m/s azaliyor): varsayilan |acc - |dv|/dt| = 4 (eski), isaretli tanim 0; onbellek etiketi ayri."""
+    import world_frame as wf
+    from plausibility import PLAUS_COLS, plausibility_for_records
+    i = PLAUS_COLS.index("acc_resid")
+    recs = [{"timestep": t, "stationID": 1, "generationDeltaTime": t * 100,
+             "managementContainer": {"referencePosition": {"latitude": 48.8566, "longitude": 2.3522}},
+             "stationDataContainer": {"vehicleData": {"heading": 90.0, "speed": 10.0 - 0.2 * t, "acceleration": -2.0}},
+             "perceivedObjects": []} for t in range(3)]
+    eski, tag = plausibility_for_records(recs)[(2, 1)], wf.matching_tag()
+    assert abs(eski[i] - 4.0) < 1e-6 and "acc=" not in tag
+    try:
+        wf.set_acc_resid("signed")
+        yeni = plausibility_for_records(recs)[(2, 1)]
+        assert abs(yeni[i]) < 1e-6 and wf.matching_tag() == tag + "|acc=signed"
+        assert [v for k, v in enumerate(yeni) if k != i] == [v for k, v in enumerate(eski) if k != i]
+    finally:
+        wf.set_acc_resid("abs")
+
+
 def test_holdout_split_by_town():
     import feature_extractor as fe
     df = pd.DataFrame({"scenario_id": [f"s{i}" for i in range(40) for _ in range(3)], "x": 0})

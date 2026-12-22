@@ -25,8 +25,8 @@ def test_check_catches_change(tmp_path):
     plan = [{"scenario_id": "s00001", "attack_type": NEW}, {"scenario_id": "s00002", "attack_type": "ghost_vehicle"}]
     for s in ("s00001", "s00002"):
         f = dump(tmp_path / "clean", clean_scenario(s), s)
-        inject_scenario(f, tmp_path / "a", "ghost_vehicle", 0.5, seed=1)
-        inject_scenario(f, tmp_path / "b", NEW if s == "s00001" else "ghost_vehicle", 0.5, seed=1)
+        inject_scenario(f, tmp_path / "a", "ghost_vehicle", 0.5, seed=1, no_truth=True)
+        inject_scenario(f, tmp_path / "b", NEW if s == "s00001" else "ghost_vehicle", 0.5, seed=1, no_truth=True)
     check(plan, tmp_path / "a", tmp_path / "b")
     p = tmp_path / "b" / "s00002.jsonl"
     p.write_text(p.read_text() + "\n")

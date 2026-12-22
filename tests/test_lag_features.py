@@ -24,14 +24,14 @@ def _clean(tmp_path):
 
 
 def test_public_fields_only(tmp_path):
-    io_.inject_scenario(_clean(tmp_path), tmp_path / "o", "replay", 0.5, 7)
+    io_.inject_scenario(_clean(tmp_path), tmp_path / "o", "replay", 0.5, 7, no_truth=True)
     full = lag_for_records(read_scenario(tmp_path / "o" / "s00007.jsonl"))
     pub = lag_for_records(list(iter_public(tmp_path / "o" / "s00007.jsonl")))
     assert full == pub and len(full) > 0
 
 
 def test_replay_gain_exceeds_honest(tmp_path):
-    io_.inject_scenario(_clean(tmp_path), tmp_path / "o", "replay", 0.5, 7)
+    io_.inject_scenario(_clean(tmp_path), tmp_path / "o", "replay", 0.5, 7, no_truth=True)
     recs = read_scenario(tmp_path / "o" / "s00007.jsonl")
     f = lag_for_records(recs)
     lab = {(r["timestep"], r["stationID"]): r["label"] for r in recs}

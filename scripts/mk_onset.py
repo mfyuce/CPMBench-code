@@ -6,6 +6,7 @@ Denetim: (1) onset=50 kaynagi bayt bayt uretir (butun senaryolar), (2) saldirgan
 saldiri etiketi ve yeni istasyon yok, (4) replay ve Sybil tam baslangic tikinde baslar.
 
   python scripts/mk_onset.py --src N/v3_r1 --clean E1/clean --dst M/v3_onset --workers 32
+  ... --yuvarla 10   ayni cekilis, yukari dogru 10'un katina      --sabit 55   butun senaryolar 55. tik
 """
 import argparse
 import csv
@@ -25,9 +26,9 @@ ONSET_MAX = 600
 SUF = (".jsonl", ".ann.jsonl")
 
 
-def onsets(sids, seed=ONSET_SEED):
+def onsets(sids, seed=ONSET_SEED, yuvarla=1):
     r = random.Random(seed)
-    return {s: r.randint(WARMUP_TICKS, ONSET_MAX) for s in sorted(sids)}
+    return {s: -(-r.randint(WARMUP_TICKS, ONSET_MAX) // yuvarla) * yuvarla for s in sorted(sids)}
 
 
 def _inject(clean, out, r, onset):
@@ -78,10 +79,13 @@ def main(argv=None):
     p.add_argument("--clean", required=True, type=Path)
     p.add_argument("--dst", required=True, type=Path)
     p.add_argument("--workers", type=int, default=24)
+    p.add_argument("--yuvarla", type=int, default=1, help="baslangic tiki yukari dogru bunun katina")
+    p.add_argument("--sabit", type=int, help="cekilis yerine butun senaryolarda bu tik")
     a = p.parse_args(argv)
     with open(a.src / "manifest.csv") as f:
         old = list(csv.DictReader(f))
-    on = onsets([r["scenario_id"] for r in old])
+    sids = [r["scenario_id"] for r in old]
+    on = dict.fromkeys(sids, a.sabit) if a.sabit else onsets(sids, yuvarla=a.yuvarla)
     a.dst.mkdir(parents=True)                                   # var olan surumun ustune yazma
     with tempfile.TemporaryDirectory(dir=a.dst.parent) as tmp, Pool(a.workers) as pool:
         rows = pool.map(_job, [(a.src, a.clean, a.dst, Path(tmp), r, on[r["scenario_id"]]) for r in old], chunksize=1)

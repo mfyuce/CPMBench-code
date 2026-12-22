@@ -5,13 +5,14 @@ Generator, injector, realism layers, features, detectors and evaluation scripts 
 | Path | What |
 |---|---|
 | `scripts/cp_scenario_gen.py`, `cpm_encoder.py`, `carla_docker/` | CARLA 0.9.15 scenario generation (needs CARLA) |
-| `scripts/inject_offline.py`, `attack_injector.py` | offline attack injection into stored clean streams |
+| `scripts/inject_offline.py`, `attack_injector.py` | offline attack injection into stored clean streams; needs the ground truth in a directory `truth` next to the clean streams |
 | `scripts/realism_layers.py` | perception errors and message generation rules |
 | `scripts/feature_extractor.py`, `world_frame.py`, `rx_graph.py` | receiver-side matching, features, graphs |
 | `scripts/gnn_models.py`, `e9_tune.py`, `train_eval.py` | detectors, tuning, evaluation |
 | `scripts/asn1_cpm.py`, `third_party/etsi_asn1/` | ETSI TS 103 324 v2.1.1 UPER round trip |
 | `scripts/isinma_probe.py` | control without the history before the attack (Supplement Section S-IV) |
 | `scripts/mk_onset.py`, `onset_ozet.py` | variant with random attack starts and its scoring (Supplement Section S-IV) |
+| `scripts/hizalama_ozet.py` | scoring of the start-alignment controls; `CPM_GNN_WINDOW=all` averages all ten ticks of a window, `CPM_ACC_RESID=signed` uses the signed acceleration residual (default `abs`, as in the paper) |
 | `scripts/kasaba_bootstrap.py` | scenario bootstrap for the held-out towns |
 | `scripts/yogunluk_bolme.py` | split balance and F1 by object density |
 | `results_r1/e9*/secim.json` | selected detector configurations |

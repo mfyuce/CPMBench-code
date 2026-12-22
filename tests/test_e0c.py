@@ -73,7 +73,7 @@ def test_plan_balanced():
 @pytest.mark.parametrize("attack", ATTACK_TYPES + ["benign_only"])
 def test_offline_injection_v3_gate(clean_dir, tmp_path, attack):
     out = tmp_path / "v3"
-    row = io_.inject_scenario(clean_dir / "s00007.jsonl", out, attack, 0.25, seed=5)
+    row = io_.inject_scenario(clean_dir / "s00007.jsonl", out, attack, 0.25, seed=5, no_truth=True)
     pubs = [json.loads(l) for l in open(out / "s00007.jsonl")]
     anns = [json.loads(l) for l in open(ann_path(out / "s00007.jsonl"))]
     assert len(pubs) == len(anns) == row["n_records"]
@@ -100,7 +100,7 @@ def test_offline_injection_v3_gate(clean_dir, tmp_path, attack):
 
 def test_sybil_true_station_recorded(clean_dir, tmp_path):
     out = tmp_path / "v3"
-    row = io_.inject_scenario(clean_dir / "s00007.jsonl", out, "sybil", 0.125, seed=5)
+    row = io_.inject_scenario(clean_dir / "s00007.jsonl", out, "sybil", 0.125, seed=5, no_truth=True)
     anns = [json.loads(l) for l in open(ann_path(out / "s00007.jsonl"))]
     aid = int(row["attacker_ids"])
     fakes = {a["stationID"] for a in anns if a["trueStationID"] == aid and a["stationID"] != aid}
@@ -109,7 +109,7 @@ def test_sybil_true_station_recorded(clean_dir, tmp_path):
 
 def test_cli_plan_auto_deterministic(clean_dir, tmp_path):
     for d in ("a", "b"):
-        io_.main(["--clean-dir", str(clean_dir), "--out-dir", str(tmp_path / d), "--plan", "auto",
+        io_.main(["--clean-dir", str(clean_dir), "--out-dir", str(tmp_path / d), "--plan", "auto", "--no-truth",
                   "--seed", "3", "--workers", "1"])
     assert (tmp_path / "a" / "s00007.jsonl").read_bytes() == (tmp_path / "b" / "s00007.jsonl").read_bytes()
     assert (tmp_path / "a" / "manifest.csv").exists()
@@ -130,7 +130,7 @@ def test_e8_receiver_metrics(clean_dir, tmp_path):
     import pandas as pd
     import e8_receiver
     out = tmp_path / "v3"
-    io_.inject_scenario(clean_dir / "s00007.jsonl", out, "ghost_vehicle", 0.25, seed=5)
+    io_.inject_scenario(clean_dir / "s00007.jsonl", out, "ghost_vehicle", 0.25, seed=5, no_truth=True)
     anns = [json.loads(l) for l in open(ann_path(out / "s00007.jsonl"))]
     units = {(a["stationID"], (a["timestep"] + 9) // 10) for a in anns}
     attackers = {a["trueStationID"] for a in anns if a["label"] != "benign"}
@@ -146,14 +146,14 @@ def test_e8_receiver_metrics(clean_dir, tmp_path):
 
 def test_e8_duty_cycle_and_mixed_and_severity(clean_dir, tmp_path):
     # aralikli: 5 s acik / 5 s kapali -> isinma sonrasi saldiri mesajlari yalniz acik donemlerde
-    row = io_.inject_scenario(clean_dir / "s00007.jsonl", tmp_path / "d", "ghost_vehicle", 0.25, seed=5, duty=(2, 3))
+    row = io_.inject_scenario(clean_dir / "s00007.jsonl", tmp_path / "d", "ghost_vehicle", 0.25, seed=5, duty=(2, 3), no_truth=True)
     anns = [json.loads(l) for l in open(ann_path(tmp_path / "d" / "s00007.jsonl"))]
     for a in anns:
         if a["label"] != "benign":
             assert ((a["timestep"] - io_.WARMUP_TICKS) % 50) < 20
     assert row["duty"] == "2,3" and row["n_attack_records"] > 0
     # karisik: iki saldirgan, iki tip
-    io_.inject_scenario(clean_dir / "s00007.jsonl", tmp_path / "m", "ghost_vehicle+replay", 0.25, seed=5)
+    io_.inject_scenario(clean_dir / "s00007.jsonl", tmp_path / "m", "ghost_vehicle+replay", 0.25, seed=5, no_truth=True)
     labs = {a["label"] for a in (json.loads(l) for l in open(ann_path(tmp_path / "m" / "s00007.jsonl")))}
     assert {"ghost_vehicle", "replay"} <= labs
     # T4 hic susmaz: saldirgan her tikte gonderir (eskiden saldiri basinda LAG tik bosluk vardi), gecikme ve aralikli kip dahil
@@ -161,7 +161,7 @@ def test_e8_duty_cycle_and_mixed_and_severity(clean_dir, tmp_path):
     keys = {(r["timestep"], r["stationID"]) for r in src}
     pose = {(r["timestep"], r["stationID"]): r["managementContainer"]["referencePosition"] for r in src}
     for i, (sev, duty) in enumerate([(1.0, None), (2.0, None), (1.0, (2, 3))]):
-        row = io_.inject_scenario(clean_dir / "s00007.jsonl", tmp_path / f"r{i}", "replay", 0.25, seed=5, severity=sev, duty=duty)
+        row = io_.inject_scenario(clean_dir / "s00007.jsonl", tmp_path / f"r{i}", "replay", 0.25, seed=5, severity=sev, duty=duty, no_truth=True)
         out = [json.loads(l) for l in open(tmp_path / f"r{i}" / "s00007.jsonl")]
         lab = [json.loads(l)["label"] for l in open(ann_path(tmp_path / f"r{i}" / "s00007.jsonl"))]
         assert {(r["timestep"], r["stationID"]) for r in out} == keys and len(out) == len(src)

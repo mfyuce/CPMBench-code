@@ -19,7 +19,7 @@ FEATURE_VERSION = "consistency_world_v3"   # onbellek anahtarlarina girer (match
 
 # Eslestirme modu (E2): "deployable" = alici-tarafi Macar eslestirmesi (varsayilan, groundTruthID yok);
 # "oracle" = groundTruthID eslesmesi (yalniz karsilastirma). train_eval --matching/--match-gate ile ayarlanir.
-MATCHING = {"mode": "deployable", "gate_m": 4.0, "features": "base"}   # features: base | plaus (E4)
+MATCHING = {"mode": "deployable", "gate_m": 4.0, "features": "base", "acc_resid": "abs"}   # features: base | plaus (E4)
 
 
 def set_matching(mode: str, gate_m: float = 4.0):
@@ -28,10 +28,18 @@ def set_matching(mode: str, gate_m: float = 4.0):
     MATCHING["mode"], MATCHING["gate_m"] = mode, float(gate_m)
 
 
+def set_acc_resid(mode: str):
+    """acc_resid tanimi: "abs" = |acc - |dv|/dt| (varsayilan, R1 ana kosulari); "signed" = |acc - dv/dt|."""
+    if mode not in ("abs", "signed"):
+        raise ValueError(f"acc_resid: {mode!r}")
+    MATCHING["acc_resid"] = mode
+
+
 def matching_tag() -> str:
     m = MATCHING
     return (f"{FEATURE_VERSION}|{m['mode']}" + (f"|g{m['gate_m']:g}" if m["mode"] == "deployable" else "")
-            + ("" if m.get("features", "base") == "base" else f"|{m['features']}"))
+            + ("" if m.get("features", "base") == "base" else f"|{m['features']}")
+            + ("" if m.get("acc_resid", "abs") == "abs" else f"|acc={m['acc_resid']}"))
 
 _R = 6378137.0
 _LON0, _LAT0 = 2.3522, 48.8566             # cp_scenario_gen Paris izdusumu orijini

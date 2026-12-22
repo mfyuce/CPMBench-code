@@ -5,6 +5,7 @@ Cevrimdisi saldiri enjeksiyonu (E0c): temiz senaryolar (`clean/<sid>.jsonl`, sal
 CARLA gerekmez; ayni temiz senaryoya farkli tip/oran/tohum uygulanabilir (siddet taramasi ucuz).
 
   python scripts/inject_offline.py --clean-dir D/clean --out-dir D/v3 --plan auto --seed 42 --workers 32
+  (D/truth/<sid>.truth.jsonl de gerekir: isaretli ivme ondan)
   python scripts/inject_offline.py --clean-dir D/clean --out-dir D/sweep_r05 --attack-type sybil --ratio 0.5
 """
 
@@ -76,11 +77,13 @@ def signed_accel_from_truth(truth_path: Path) -> dict:
 def inject_scenario(clean_path: Path, out_dir: Path, attack_type: str, ratio: float,
                     seed: int, truth_path: Optional[Path] = None, severity: float = 1.0,
                     duty: Optional[tuple] = None, model: str = "v3", adaptive=(), a2_bound: Optional[float] = None,
-                    a1_pool=None, onset: Optional[int] = None) -> dict:
+                    a1_pool=None, onset: Optional[int] = None, no_truth: bool = False) -> dict:
     """duty=(acik_s, kapali_s): E8 aralikli saldiri (isinma sonrasi acik/kapali donem; kapalida mesaj temiz).
     attack_type 'a+b': karisik — saldirganlar sirayla a, b tiplerine atanir.
     adaptive (R1 deney 3, attack_injector.ADAPTIVE): bos = R1 ile bayt bayt ayni; A2 icin a2_bound (m); a1_pool verilirse A1' (m).
-    onset (mk_onset): saldirinin ilk tiki, butun saldirganlara ortak; None = WARMUP_TICKS. Verilirse donen satira "onset" eklenir."""
+    onset (mk_onset): saldirinin ilk tiki, butun saldirganlara ortak; None = WARMUP_TICKS. Verilirse donen satira "onset" eklenir.
+    no_truth: dunya gercegi (clean/'in kardesi truth/<sid>.truth.jsonl) yoksa isaretli ivme kurulamaz; varsayilan hata, True = ivme temiz akistaki gibi kalir
+    (truth varsa yine kullanilir)."""
     start = WARMUP_TICKS if onset is None else int(onset)
     recs = list(iter_public(clean_path))
     for r in recs:                                          # temiz akistaki sinif hatasi (cpm_encoder.CARLA_TYPE_MAP): sahnede yalniz araba var
@@ -90,7 +93,11 @@ def inject_scenario(clean_path: Path, out_dir: Path, attack_type: str, ratio: fl
     sid = clean_path.name[: -len(".jsonl")]
     if truth_path is None:
         cand = clean_path.parent.parent / "truth" / f"{sid}.truth.jsonl"
-        truth_path = cand if cand.exists() else None
+        if cand.exists():
+            truth_path = cand
+        elif not no_truth:
+            raise FileNotFoundError(f"dunya gercegi yok: {cand} (truth/ dizini {clean_path.parent.name}/ ile ayni yerde olmali; "
+                                    "bilerek onsuz uretmek icin --no-truth)")
     if truth_path is not None:
         acc = signed_accel_from_truth(truth_path)
         for r in recs:
@@ -168,8 +175,8 @@ def inject_scenario(clean_path: Path, out_dir: Path, attack_type: str, ratio: fl
 
 
 def _job(a):
-    f, out, t, r, seed, sev, duty, model = a
-    return inject_scenario(f, out, t, r, seed, severity=sev, duty=duty, model=model)
+    f, out, t, r, seed, sev, duty, model, no_truth = a
+    return inject_scenario(f, out, t, r, seed, severity=sev, duty=duty, model=model, no_truth=no_truth)
 
 
 def main(argv: Optional[List[str]] = None):
@@ -185,6 +192,7 @@ def main(argv: Optional[List[str]] = None):
     p.add_argument("--duty", default=None, help="E8 aralikli saldiri 'acik_s,kapali_s' (or. 5,5)")
     p.add_argument("--attack-model", choices=["v3", "v4"], default="v3",
                    help="E10.4: v4 = T2/T5 puruzsuz kalici telafili iz, T5 gercek kimlik benign (attack_injector.ATTACK_MODELS)")
+    p.add_argument("--no-truth", action="store_true", help="truth/ yoksa hata verme; ivme isaretli olarak duzeltilmez, cikti yayimlanan veriden FARKLI olur")
     a = p.parse_args(argv)
 
     files = scenario_files(a.clean_dir)
@@ -208,7 +216,7 @@ def main(argv: Optional[List[str]] = None):
         t, r = plan[sid]
         # senaryo basina tohum: ayni plan + tohum -> ayni veri
         duty = tuple(float(x) for x in a.duty.split(",")) if a.duty else None
-        jobs.append((f, a.out_dir, t, r, a.seed * 100003 + int(sid.lstrip("s") or 0), a.severity, duty, a.attack_model))
+        jobs.append((f, a.out_dir, t, r, a.seed * 100003 + int(sid.lstrip("s") or 0), a.severity, duty, a.attack_model, a.no_truth))
 
     with Pool(a.workers) as pool:
         rows = pool.map(_job, jobs, chunksize=1)

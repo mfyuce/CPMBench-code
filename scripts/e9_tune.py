@@ -103,10 +103,11 @@ def best_threshold(y, p):
 # ─── Veri ─────────────────────────────────────────────────────────────────────
 
 def _setup(threads):
-    from world_frame import set_matching
+    from world_frame import set_acc_resid, set_matching
     from feature_extractor import set_feature_set
     from gnn_models import set_gnn_window
     set_matching("deployable", 4.0)
+    set_acc_resid(os.environ.get("CPM_ACC_RESID", "abs"))      # signed: isaretli hiz degisimi
     set_feature_set(os.environ.get("CPM_FEATURES", "plaus"))   # R1 replay ek deneyi: plaus_lag
     # E10.2: GNN pencere modu ortam degiskeniyle (varsayilan eski "tick"); onbellek anahtarina ve sonuc json'una girer
     set_gnn_window(os.environ.get("CPM_GNN_WINDOW", "tick"))
@@ -319,8 +320,10 @@ def prep(a):
     from feature_extractor import load_dataset, FEATURE_COLS
     cache_dir = Path(a.cache_dir) if a.cache_dir else Path.home() / ".cache" / "cpmbench"
     te._EXTRACT_WORKERS["n"] = a.workers
-    sids = sorted(load_dataset(Path(a.dataset), cache_dir=cache_dir)["scenario_id"].unique())
+    sids = sorted(load_dataset(Path(a.dataset), cache_dir=cache_dir, workers=a.workers)["scenario_id"].unique())
     for g, (mode, prox) in GRAPHS.items():
+        if a.graphs and g not in a.graphs:
+            continue
         t0 = time.time()
         te.load_gnn_sequences(Path(a.dataset), sids, FEATURE_COLS, edge_mode=mode, proximity_threshold_m=prox,
                               cache_dir=cache_dir)
@@ -382,6 +385,8 @@ def rerun(a):
     res = {"family": a.family, "seed": a.seed, "trial": sel["trial"], "val_F1": vf1, "threshold": thr,
            "test_F1": float(f1_score(test["y_true"], test["y_pred"], zero_division=0)), "n_test_units": len(test),
            "secs": round(time.time() - t0, 1), **info}
+    if os.environ.get("CPM_ACC_RESID", "abs") != "abs":
+        res["acc_resid"] = os.environ["CPM_ACC_RESID"]
     js.write_text(json.dumps(res, indent=1))
     print(res, flush=True)
 
@@ -511,6 +516,7 @@ def main(argv=None):
     pr = sub.add_parser("prep")
     pr.add_argument("--dataset", required=True); pr.add_argument("--workers", type=int, default=32)
     pr.add_argument("--threads", type=int, default=4); pr.add_argument("--cache-dir", default=None)
+    pr.add_argument("--graphs", nargs="+", default=None, choices=list(GRAPHS), help="yalniz bu graflar (varsayilan hepsi)")
     s = sub.add_parser("select"); s.add_argument("--out", required=True)
     e = sub.add_parser("e8")
     e.add_argument("--dataset", required=True); e.add_argument("--out", required=True)

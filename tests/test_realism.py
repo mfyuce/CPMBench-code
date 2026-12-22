@@ -51,7 +51,7 @@ def dump(d, recs, sid="s00001"):
 
 def build(tmp, attack, clean=None):
     f = dump(tmp / "clean", clean or clean_scenario())
-    inject_scenario(f, tmp / "v3", attack, 0.5 if attack != "benign_only" else 0.0, seed=7)
+    inject_scenario(f, tmp / "v3", attack, 0.5 if attack != "benign_only" else 0.0, seed=7, no_truth=True)
     p = tmp / "v3" / f.name
     recs, ids = read_scenario(p), [a["trueStationID"] for a in iter_public(ann_path(p))]
     wire, wid = thin(recs, ids, list(iter_public(f)))
@@ -163,7 +163,7 @@ def test_faults_then_inject_then_cps_cli_and_features(tmp_path):
         dump(tmp_path / "clean", clean_scenario(f"s0000{i}"), f"s0000{i}")
     main(["faults", "--clean-dir", str(tmp_path / "clean"), "--out-dir", str(tmp_path / "clean_f1"), "--level", "1", "--workers", "1"])
     for i in (1, 2):
-        inject_scenario(tmp_path / "clean_f1" / f"s0000{i}.jsonl", tmp_path / "v3_f1", "ghost_vehicle", 0.5, seed=i)
+        inject_scenario(tmp_path / "clean_f1" / f"s0000{i}.jsonl", tmp_path / "v3_f1", "ghost_vehicle", 0.5, seed=i, no_truth=True)
     main(["cps", "--data-dir", str(tmp_path / "v3_f1"), "--clean-dir", str(tmp_path / "clean_f1"),
           "--out-dir", str(tmp_path / "v3_f1_cps"), "--workers", "1"])
     pub = next(iter_public(tmp_path / "v3_f1_cps" / "wire" / "s00001.jsonl"))

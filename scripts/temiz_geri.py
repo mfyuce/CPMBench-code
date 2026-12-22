@@ -259,7 +259,7 @@ def publish_one(a):
     v3, clean, dst, row, unk = a
     from inject_offline import inject_scenario
     sid = row["scenario_id"]
-    inject_scenario(clean / f"{sid}.jsonl", dst, "benign_only", 0.0, int(row["inject_seed"]))
+    inject_scenario(clean / f"{sid}.jsonl", dst, "benign_only", 0.0, int(row["inject_seed"]), no_truth=True)
     if unk:                                                       # T4 dolgu kayitlari yayimlanan temiz akisa girmez
         unk = {tuple(x) for x in unk}
         with open(dst / f"{sid}.jsonl") as f, open(dst / f"{sid}.ann.jsonl") as g:

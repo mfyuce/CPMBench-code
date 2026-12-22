@@ -5,7 +5,7 @@ Mesaj basina 8 ozellik (gonderenin ardisik mesajlari + ayni tikteki akranlarin a
   pos_jump        |p_t - (p_prev + v_prev * dt)|  (m)          -> T2 konum sicramasi
   speed_resid     |speed - |p_t - p_prev| / dt|  (m/s)
   heading_resid   hareket yonu ile bildirilen heading arasi aci (rad; yer degistirme < 0.5 m ise 0)
-  acc_resid       |acc - |dspeed| / dt|  (m/s^2)
+  acc_resid       |acc - |dspeed| / dt|  (m/s^2); acc isaretli oldugu icin frenlemede sisirir. MATCHING["acc_resid"]="signed": |acc - dspeed / dt|
   msg_dt          ayni gondericinin onceki mesajina gore generationDeltaTime farki (s)
   self_corrob     beni gormesi beklenen akranlardan (menzil) bildirdigim pozda nesne raporlayanlarin orani
   self_resid      akranlarin bana en yakin nesne raporu ile bildirdigim poz arasi mesafe (m; beklenen akran yoksa 0)
@@ -60,7 +60,8 @@ def _kinematics(records: List[dict]) -> Dict[Tuple[int, int], List[float]]:
                     if disp > 0.5:
                         mv = math.atan2(Y - prev[1], X - prev[0])
                         f[2] = abs((mv - yaw + math.pi) % (2 * math.pi) - math.pi)
-                    f[3] = abs(vd["acceleration"] - abs(vd["speed"] - prev[2]) / dt)
+                    dv = vd["speed"] - prev[2]
+                    f[3] = abs(vd["acceleration"] - (dv if MATCHING.get("acc_resid") == "signed" else abs(dv)) / dt)
             out[(r["timestep"], st)] = f
             prev = cur
     return out

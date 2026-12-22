@@ -24,7 +24,7 @@ def test_cpmbench_cli(tmp_path):
     from test_realism import clean_scenario, dump
     import inject_offline as I
     dump(tmp_path / "clean", clean_scenario())
-    I.main(["--clean-dir", str(tmp_path / "clean"), "--out-dir", str(tmp_path / "d"), "--attack-type", "benign_only", "--ratio", "0"])
+    I.main(["--clean-dir", str(tmp_path / "clean"), "--out-dir", str(tmp_path / "d"), "--attack-type", "benign_only", "--ratio", "0", "--no-truth"])
     main(["--format", "cpmbench", "--data", str(tmp_path / "d"), "--only", "benign_only", "--out", str(tmp_path / "o.json")])
     s = json.loads((tmp_path / "o.json").read_text())
     assert abs(s["cpm_per_s"] - 10) < 0.01 and s["resend_median_s"] == 0.1 and s["classes"] == {"vehicle": 1.0}

@@ -43,13 +43,13 @@ def _sha(d):
 @pytest.mark.parametrize("attack", ATTACK_TYPES)
 @pytest.mark.parametrize("kw", [{}, {"adaptive": ()}, {"adaptive": None, "a2_bound": None}])
 def test_default_is_byte_identical_to_r1(clean, tmp_path, attack, kw):
-    io_.inject_scenario(clean, tmp_path / "o", attack, 0.5, 7, **kw)
+    io_.inject_scenario(clean, tmp_path / "o", attack, 0.5, 7, **kw, no_truth=True)
     assert _sha(tmp_path / "o") == GOLDEN[attack]
 
 
 @pytest.mark.parametrize("attack", ["position_falsification", "replay"])
 def test_adaptive_leaves_t2_t4_unchanged(clean, tmp_path, attack):
-    io_.inject_scenario(clean, tmp_path / "o", attack, 0.5, 7, adaptive=("A1", "A2", "A3"), a2_bound=2.0)
+    io_.inject_scenario(clean, tmp_path / "o", attack, 0.5, 7, adaptive=("A1", "A2", "A3"), a2_bound=2.0, no_truth=True)
     assert _sha(tmp_path / "o") == GOLDEN[attack]
 
 
@@ -59,7 +59,7 @@ def _mal(d):
 
 
 def test_a1_ghost_born_at_range_edge_moving_inward(clean, tmp_path):
-    io_.inject_scenario(clean, tmp_path / "o", "ghost_vehicle", 0.5, 7, adaptive=("A1",))
+    io_.inject_scenario(clean, tmp_path / "o", "ghost_vehicle", 0.5, 7, adaptive=("A1",), no_truth=True)
     first, d = {}, {}
     for t, st, o in _mal(tmp_path / "o"):
         k = (st, o["objectID"])
@@ -71,7 +71,7 @@ def test_a1_ghost_born_at_range_edge_moving_inward(clean, tmp_path):
 
 
 def test_a1_fdi_track_born_far(clean, tmp_path):
-    io_.inject_scenario(clean, tmp_path / "o", "coordinated_fdi", 0.5, 7, adaptive=("A1",))
+    io_.inject_scenario(clean, tmp_path / "o", "coordinated_fdi", 0.5, 7, adaptive=("A1",), no_truth=True)
     first = {}
     for t, st, o in _mal(tmp_path / "o"):
         first.setdefault((st, o["objectID"]), math.hypot(o["xDistance"], o["yDistance"]))
@@ -82,7 +82,7 @@ POOL = [20.0] * 50 + [40.0] * 50                                # A1' sahte havu
 
 
 def test_a1p_ghost_born_at_pool_distance(clean, tmp_path):
-    io_.inject_scenario(clean, tmp_path / "o", "ghost_vehicle", 0.5, 7, adaptive=("A1",), a1_pool=POOL)
+    io_.inject_scenario(clean, tmp_path / "o", "ghost_vehicle", 0.5, 7, adaptive=("A1",), a1_pool=POOL, no_truth=True)
     first = {}
     for t, st, o in _mal(tmp_path / "o"):
         first.setdefault((st, o["objectID"]), math.hypot(o["xDistance"], o["yDistance"]))
@@ -91,7 +91,7 @@ def test_a1p_ghost_born_at_pool_distance(clean, tmp_path):
 
 
 def test_a1p_fdi_first_report_within_pool(clean, tmp_path):
-    io_.inject_scenario(clean, tmp_path / "o", "coordinated_fdi", 0.5, 7, adaptive=("A1",), a1_pool=POOL)
+    io_.inject_scenario(clean, tmp_path / "o", "coordinated_fdi", 0.5, 7, adaptive=("A1",), a1_pool=POOL, no_truth=True)
     first = {}
     for t, st, o in _mal(tmp_path / "o"):
         first.setdefault((st, o["objectID"]), math.hypot(o["xDistance"], o["yDistance"]))
@@ -100,14 +100,14 @@ def test_a1p_fdi_first_report_within_pool(clean, tmp_path):
 
 @pytest.mark.parametrize("attack", ["position_falsification", "replay"])
 def test_a1p_leaves_t2_t4_unchanged(clean, tmp_path, attack):
-    io_.inject_scenario(clean, tmp_path / "o", attack, 0.5, 7, adaptive=("A1", "A2", "A3"), a2_bound=2.0, a1_pool=POOL)
+    io_.inject_scenario(clean, tmp_path / "o", attack, 0.5, 7, adaptive=("A1", "A2", "A3"), a2_bound=2.0, a1_pool=POOL, no_truth=True)
     assert _sha(tmp_path / "o") == GOLDEN[attack]
 
 
 def test_a2_offset_constant_and_bounded(clean, tmp_path):
     from world_frame import object_world_xy
-    io_.inject_scenario(clean, tmp_path / "a", "object_pos_falsification", 0.5, 7, adaptive=("A2",), a2_bound=1.5)
-    io_.inject_scenario(clean, tmp_path / "b", "benign_only", 0.0, 7)
+    io_.inject_scenario(clean, tmp_path / "a", "object_pos_falsification", 0.5, 7, adaptive=("A2",), a2_bound=1.5, no_truth=True)
+    io_.inject_scenario(clean, tmp_path / "b", "benign_only", 0.0, 7, no_truth=True)
     honest = {(r["timestep"], r["stationID"]): r for r in read_scenario(tmp_path / "b" / "s00007.jsonl")}
     err = {}
     for r in read_scenario(tmp_path / "a" / "s00007.jsonl"):
@@ -123,7 +123,7 @@ def test_a2_offset_constant_and_bounded(clean, tmp_path):
         sd = 0.1 + 0.02 * 25                                   # fikstur nesneleri <= 25 m
         assert max(v) <= 1.5 + 4 * sd * math.sqrt(2)
     # R1'de ofset her mesajda yeniden cekilir (eksen basina 20 m): ortalama hata cok buyuk
-    io_.inject_scenario(clean, tmp_path / "c", "object_pos_falsification", 0.5, 7)
+    io_.inject_scenario(clean, tmp_path / "c", "object_pos_falsification", 0.5, 7, no_truth=True)
     big = []
     for r in read_scenario(tmp_path / "c" / "s00007.jsonl"):
         if r["label"] == "benign":
@@ -135,7 +135,7 @@ def test_a2_offset_constant_and_bounded(clean, tmp_path):
 
 
 def test_a3_alias_first_message_from_honest_first_ticks(clean, tmp_path):
-    io_.inject_scenario(clean, tmp_path / "o", "sybil", 0.5, 7, adaptive=("A3",))
+    io_.inject_scenario(clean, tmp_path / "o", "sybil", 0.5, 7, adaptive=("A3",), no_truth=True)
     first = {}
     from annotations import iter_public, ann_path
     p = tmp_path / "o" / "s00007.jsonl"
@@ -143,7 +143,7 @@ def test_a3_alias_first_message_from_honest_first_ticks(clean, tmp_path):
         if a["trueStationID"] != a["stationID"]:
             first.setdefault(a["stationID"], a["timestep"])
     assert first and set(first.values()) == {0}                # fiksturde durust istasyonlarin hepsi t = 0'da baslar
-    io_.inject_scenario(clean, tmp_path / "r", "sybil", 0.5, 7)
+    io_.inject_scenario(clean, tmp_path / "r", "sybil", 0.5, 7, no_truth=True)
     first_r = {}
     for a in iter_public(ann_path(tmp_path / "r" / "s00007.jsonl")):
         if a["trueStationID"] != a["stationID"]:
