@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# H2-9 yan kontrol (cpmaudit onerisi, 18 Ara): tek gonderenli hucreleri ATMADAN (--min-st 1) test; secim yanliligi buyuk mu?
+# H2-9 yan kontrol: tek gonderenli hucreleri ATMADAN (--min-st 1) test; secim yanliligi buyuk mu?
 # Yalniz LightGBM (komsu ozelligi yok), yeniden ayar yok, 5 tohum. Egitim ana kollarla ayni kalir:
 #   capraz_tam: egitim+dogrulama CPMBench v3_r1, test [5]'in BUTUN mesajlari (r5a_*)
 #   ic_tam    : egitim+dogrulama ref5b r5_00..07 (ana ic kolla ayni), test r5a_08..10 (butun mesajlar)

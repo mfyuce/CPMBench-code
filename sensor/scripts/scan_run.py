@@ -1,4 +1,4 @@
-"""S5 CARLA adimi: kasaba ve arac modeli taramasi (scan_world.carla_scan_* icin komut satiri). Sahip onayi: 20 Ara 2026 (kisa tarama + 6 sahne).
+"""S5 CARLA adimi: kasaba ve arac modeli taramasi (scan_world.carla_scan_* icin komut satiri). (kisa tarama + 6 sahne).
   python scripts/scan_run.py town   --port 2900 --town Town04 --out R/scan
   python scripts/scan_run.py models --port 2900 --out R/scan [--types vehicle.a,vehicle.b]   # bos: butun vehicle.* planlari
 Kesilirse ayni komut: var olan cikti atlanir."""
